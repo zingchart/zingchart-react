@@ -23,3 +23,6 @@ yarn-error.log*
 
 # Other generated files
 CHANGELOG.md
+# e2e screenshot test failure artifacts
+test/e2e/screenshots/*.actual.png
+test/e2e/screenshots/*.diff.png
