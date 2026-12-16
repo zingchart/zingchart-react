@@ -62,7 +62,7 @@
     "puppeteer-core": "^24.43.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.20.1",
+    "react-router-dom": "^7.18.8",
     "react-scripts": "^5.0.1",
     "rollup": "^2.79.1",
     "rollup-plugin-babel": "^4.4.0",
@@ -84,5 +84,13 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.1.5",
+    "underscore": "^1.13.8",
+    "zod": "^4.6.7",
+    "basic-ftp": "^6.2.6",
+    "webpack-dev-middleware": "^7.4.6"
   }
 }
