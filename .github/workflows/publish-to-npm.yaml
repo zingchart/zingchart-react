@@ -14,19 +14,22 @@ jobs:
   publish:
     name: NPM Publish
     runs-on: ubuntu-latest
+    # id-token is required for npm trusted publishing (OIDC)
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       matrix:
-        node-version: [17.5.0]
+        node-version: [26.x]
 
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           registry-url: https://registry.npmjs.org/
       - run: npm install
       - run: npm run build
+      # No NODE_AUTH_TOKEN: npm authenticates via OIDC (needs npm >= 11.5.1)
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}

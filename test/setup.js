@@ -36,11 +36,15 @@ Module._load = function (request, ...rest) {
 };
 
 // Transpile files in src/ with the project's babel config.
+// zingchart-constants is published as ESM only, so it is transpiled too.
 const srcDir = path.resolve(__dirname, "../src");
+const constantsDir = path.resolve(__dirname, "../node_modules/zingchart-constants");
 const originalJs = Module._extensions[".js"];
 Module._extensions[".js"] = function (module, filename) {
-  if (filename.startsWith(srcDir)) {
-    const { code } = babel.transformFileSync(filename);
+  if (filename.startsWith(srcDir) || filename.startsWith(constantsDir)) {
+    const { code } = babel.transformFileSync(filename, {
+      configFile: path.resolve(__dirname, "../.babelrc"),
+    });
     return module._compile(code, filename);
   }
   return originalJs(module, filename);
